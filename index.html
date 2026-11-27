@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShopSure Demo Store</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#172033}header{background:#132b4a;color:white;padding:20px 7%;display:flex;justify-content:space-between}main{max-width:950px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 16px #10204012}label{display:block;margin:12px 0 5px;font-weight:bold}input{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px}button{background:#087e8b;color:white;border:0;border-radius:7px;padding:11px 14px;margin-top:12px;cursor:pointer}.product{border:1px solid #e2e8f0;border-radius:9px;padding:13px;margin:12px 0}.price{font-weight:bold}.error{color:#b42318}.success{color:#087443}#message{min-height:20px}@media(max-width:650px){main{grid-template-columns:1fr}}
+</style></head>
+<body><header><strong>ShopSure</strong><span>Cart: <strong id="cart-count" data-testid="cart-count">0</strong></span></header>
+<main>
+<section><h1>Demo Login</h1><p>Demo username: <b>demo_user</b><br>Demo password: <b>ShopSure123</b></p>
+<form id="login-form"><label for="username">Username</label><input id="username" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button type="submit">Log in</button></form>
+<div id="message" role="status" aria-live="polite"></div></section>
+<section><h2>Featured products</h2>
+<div class="product" data-testid="product-card"><h3>Wireless Headphones</h3><p>Everyday wireless audio.</p><p class="price">₹2,499</p><button class="add-to-cart">Add to cart</button></div>
+<div class="product" data-testid="product-card"><h3>Smart Watch</h3><p>Fitness and activity tracking.</p><p class="price">₹3,999</p><button class="add-to-cart">Add to cart</button></div>
+<p id="cart-message" role="status"></p></section></main>
+<script>
+const form=document.querySelector("#login-form"),msg=document.querySelector("#message");
+form.addEventListener("submit",e=>{e.preventDefault();const u=document.querySelector("#username").value.trim(),p=document.querySelector("#password").value;
+if(!u||!p){msg.textContent="Please enter both username and password.";msg.className="error"}
+else if(u==="demo_user"&&p==="ShopSure123"){msg.textContent="Login successful.";msg.className="success"}
+else{msg.textContent="Invalid username or password.";msg.className="error"}});
+let count=0;document.querySelectorAll(".add-to-cart").forEach(b=>b.addEventListener("click",()=>{count++;document.querySelector("#cart-count").textContent=String(count);document.querySelector("#cart-message").textContent="Product added to cart."}));
+</script></body></html>
